@@ -26,7 +26,7 @@ But during both this work and routine maintenance of the cluster, I dived too de
 Few facts:
 1. the lizardfs developers (even of great-good era!) were exclusively poor in coding and somewhat great in hiding they incompetence. So not only they code had issues, they tried to hide them instead of fixing properly.
     - worst story of course was the 3.13pre data-eater. Which fired exactly because they actually tried to hide they previous mistake without giving any info to users. And made another TWO fatal ones. One was caught, second was unresolved for 5 years.
-    - less dangerous for data but not less weird was the bugs in formatting strings (leading to crashes on arm exactly where were something to urgently report!) - quite easily detectable if... some shithead not especially BLOCKED compile-time warnings.
+    - less (mean: not immediately) dangerous for the data but not less weird was the bugs in formatting strings (leading to crashes on arm exactly where were something to urgently report!) - quite easily detectable if... some shithead not especially BLOCKED compile-time warnings.
 3. lizardfs clusters on the architecture-mixed hardware are broken dead - authors used architecture-variating method for computing hashes, so they will never match!
 4. the mfsmetalogger design is completely broken and absolutely unreliable, you should never trust it! (note baxterpad's lastest config has no shadows at all! All his data are backed only on metaloggers. I did the same error, because just never knew what practices are good and what are dangerously bad)
 
