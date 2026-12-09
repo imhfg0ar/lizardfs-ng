@@ -1,11 +1,11 @@
 How to rebuild debian packages from the source provided.
 
-If you wish to spend your time in vain, there is an instruction.
+If you wish to spend your time in vain, here is an instruction.
 
-Download both *tar.xz files from the release page. (Always go for the lastest release.) The first one lizardfs-3.12.0+ng14-all.tar.xz should be unpacked to the build directory.
-second - lizardfs_3.12.0+ng14-all.orig.tar.xz should be left one level up.
+Download both *tar.xz files from the release page. (Always go for the lastest release.) The first one lizardfs-3.12.0+ng19-all.tar.xz  (version part may be different) should be unpacked to the build directory.
+second - lizardfs_3.12.0+ng19-all.orig.tar.xz should be left one level up.
 
-cd to unpacked tree ( lizardfs-3.12.0+ng10-all/ if you use current build) and run `dpkg-buildpackage -us -uc`
+cd to unpacked tree ( lizardfs-3.12.0+ng19-all/ if you use current build) and run `dpkg-buildpackage -us -uc`
 if the build finishes normally - the ready-to-install deb's will be created one level up (same level as you put *orig* file)
 
 Note you will SURELY unable to rebuild this way on anything other than ubuntu 18. Patches for the debian packaging on modern systems are welcome.
@@ -27,11 +27,11 @@ sudo apt-get install -y \
     asciidoc unzip pkg-config
 ```
 
-for debian or ubuntu. You will probably have no libjudy on modern systems, so skip it (the project can be build without it). You will have no libisal on non-amd64 hardware, so skip it also. Systemd also can be safely skipped.
+for debian or ubuntu. You will probably have no libjudy on modern systems, so skip it (the project can be build without it). You will have no libisal on non-amd64 hardware, so skip it also. Systemd also can be safely skipped if you use non-systemd-based system.
 
 
-untar only `lizardfs_3.12.0+ng10-all.orig.tar.xz`
-cd into unpacked tree - lizardfs-3.12.0+ng10-all
+untar only `lizardfs_3.12.0+ng19-all.orig.tar.xz`
+cd into unpacked tree - lizardfs-3.12.0+ng19-all
 `mkdir build && cd build` # cmake will refuse to run from the sources tree itself
 
 configure the build system:
@@ -58,7 +58,7 @@ If and only if you really want to replace already-installed debian/ubuntu packag
                -DCMAKE_INSTALL_PREFIX="/"   \
                -DENABLE_DEBIAN_PATHS=YES    \
 ```
-instead of both. The debian binaries WILL be overriden by make install. Configs should be safe but note I never run make install as root.
-(the binary debs properly handle config files, never overriding already existing ones)
+instead of both. The debian binaries WILL be overwriten by make install. Configs should be safe but note I never run make install as root so never tested.
+(the binary debs properly handle config files, never overwriting already existing ones)
 
 The second define changes 'mfs' in paths to lizardfs - debian's maintainer half-done work to co-exist with moosefs. Note it never worked and I never will fix! The only intention is to make paths the same as in the distributon-provided packages so mine became drop-in upgrade.
