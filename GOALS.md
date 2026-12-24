@@ -39,6 +39,8 @@ The metalogger and metarestorer are the tools of the last resort. Don't trust th
 
 There are also some minor fixes because the old unmaintained project lost it's ability to be compiled on modern systems years ago.
 
-Also the monitoring tool is rewritten the way it may be runned by both python 2 (original code) and 3. The protocol also slightly changed, exposing more information about metadata healf (lessons were learned)
+Also the monitoring tool is ~rewritten the way it may be runned by both python 2 (original code) and 3~ was completely rewritten in tcl which never breaks compatibility (after another round of python3 breakage, this time in 3.series itself). The protocol also slightly changed, exposing more information about metadata healf (lessons were learned) and processes happening in background. 
+
+The lizardfs-admin got a new bunch of commands to look on and partially control what happens inside the server processes.
 
 \* - actually, ganesha things were even worse - the client library on which it was build had endless recursion bug, so it would hang on first readlink() - nobody at lizardfs team seems never even tried to simplest tests of what they coded. \[fixed in ng12 if you bothered on that]
