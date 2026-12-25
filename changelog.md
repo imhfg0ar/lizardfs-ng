@@ -8,7 +8,7 @@ most bugs are on armhf architecture (or just the builds without libJudy)
 4. metadata "crc" checks was platform-depended (worse, used function guarantied by c++ docs to produce same results only on same run within the same binary, no warranties even for separate second run)
 5. nonfatal but ...er... "interesting" behavior to block signals on startup. so you can't stop the daemon in the middle of long synchronous task, whatever it be - shutdown master before the shadow - it will hang forever trying to reconnect. No ctrl-c, no correct shutdown from systemd, and as usual - no clues in logs/console what happened. It looked just as a daemon completely hangs.
 7. on builds without libJudy: the master and the shadow leaked memory on every unlink and rename until restart.
-8. lizardfs rremove looped forever on armhf (suddenly this time not on long int difference, but on char, which is unsigned on arm and compared to -1)
+8. lizardfs rremove looped forever on armhf (suddenly this time not on long int difference, but on char, which is unsigned on arm and compared to -1) (found it was independently fixed in upstream but never reached any release and has wrong commit message, even more - hidden by next absolutely silly commit nedlessle touching same line - again lizardfs devs were great of hiding own incompetence)
 9. The logging code could write past its 1024-byte buffer when a message filled it.
 
 more are in the release notes.
