@@ -51,3 +51,4 @@ Note the protocol version the servers internally report (the wire protocol of th
 So correct upgrade path from stock lizardfs-3.12 is SHADOW->MASTER->METALOGGER. And keep the first window minimal, because the new shadow will not be able to verify checksums from older master and blindly accepts anything it transfers.
 
 For now, the user-side documentation lives as a Claude artefact, (https://claude.ai/artifact/9LZfAKSVq1skuHVUotKgey)
+You may look on it via https://html-preview.github.io/?url=https://github.com/imhfg0ar/lizardfs-ng/blob/main/LizardFS-NG%20Documentation.html (github does not allow to publish html directly) but this static copy will probably lag behind for few months. Note it's not on any copyleft license, you can not distribute it as is or in modified form.
