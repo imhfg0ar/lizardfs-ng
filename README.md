@@ -48,7 +48,9 @@ Your metadata is ALREADY LOST. Hope you have a backup, yeah?
 
 Note the protocol version the servers internally report (the wire protocol of the lizardfs itself), visible through cgi monitor, is changed to 3.12.1 - it's unavoidable change because I was forced to change the protocol itself. (the daemons have a handling of protocol mismatches, either refusing to talk, or reducing what they accept, so you will not break your data while changing only some servers, but note the old shadows are unable to talk with new master at all - they will detect it and refuse to connect)
 
-So correct upgrade path from stock lizardfs-3.12 is SHADOW->MASTER->METALOGGER. And keep the first window minimal, because the new shadow will not be able to verify checksums from older master and blindly accepts anything it transfers.
+So correct upgrade path from stock lizardfs-3.12 or earlier is SHADOW->MASTER->METALOGGER. And keep the first window minimal, because the new shadow will not be able to verify checksums from older master and blindly accepts anything it transfers. Same rule stays for updating between lizardfs-ng builds.
+
+You CAN NOT "upgrade" from 3.13pre-any-of or upstream master! The on-disk formats are completely incompatible and there is no way to downgrade! The only way to recover not through backup/restore is to set up second parallel cluster on the same hardware but with different directories and ports, and move all files between manually (and don't forget the space not freed immediately). Prone to errors and very time-consuming, I would suggest against it.
 
 For now, the user-side documentation lives as a Claude artefact, (https://claude.ai/artifact/9LZfAKSVq1skuHVUotKgey)
 You may look on it via https://html-preview.github.io/?url=https://github.com/imhfg0ar/lizardfs-ng/blob/main/LizardFS-NG%20Documentation.html (github does not allow to publish html directly) but this static copy will probably lag behind for few months. Note it's not on any copyleft license, you can not distribute it as is or in modified form.
