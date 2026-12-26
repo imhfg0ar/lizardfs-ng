@@ -1,11 +1,11 @@
 This is the fork of the last known (almost) good version [3.12](https://github.com/lizardfs/lizardfs/tree/3.12) of the [lizardfs](https://github.com/lizardfs/lizardfs) distributed filesystem.
 
-This project is my attempt to maintain and fix long-standing problems in my own lizardfs cluster after the original project mizerable death.
+This project is my attempt to maintain and fix long-standing problems in my own lizardfs cluster after the original project mizerable death. Read [GOALS.md](GOALS.md) for details.
 I put it here in the hope that it might be useful to someone else but without any promises to made a finished work or something someone can start own clone from.
 It's not associated with Distributed FS Sp. z o.o.,Skytechnology sp. z o.o. or any other previous or current (if any)  original lizardfs project owners.
 
 Please take into account it's single-man project I do in my spare time. So it will not respect any github or opensource in common accepted standards and practices.
-The code itself is available only in debian orig packages, because I use neither github nor git itself, so don't clone this repo - it useless, contains only readmes, download the last archive from releases page instead. Read [BUILD.md](BUILD.md) if you really wish to build it.
+The code itself is available only in debian orig packages and windows port as a simple tar archive, because I use neither github nor git itself, so don't clone this repo - it useless, contains only readmes, download the last archive from releases page instead. Read [BUILD.md](BUILD.md) if you really wish to build it.
 
 The issues ARE welcome, but, again, take into account I probably will not have any time for it.
 The patches are, mostly, not, because I surely have no time to review, oneliners are probably ok, same for data-safety critical fixes. cves NOT accepted and not reviewed (you should never expose data clusters to common network and untrusted systems)
